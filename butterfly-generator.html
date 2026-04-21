@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Butterfly Generator</title>
+    <script>
+        async function generateButterfly() {
+            const response = await fetch('https://api.gemini.com/v1/image_to_image');
+            const data = await response.json();
+            // Assume we get a URL for the generated image
+            document.getElementById('butterflyImage').src = data.imageUrl;
+        }
+        
+        async function loadCSVData() {
+            const response = await fetch('path_to_your_csv_file.csv');
+            const data = await response.text();
+            // Process CSV data as needed
+            console.log(data);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCSVData();
+            document.getElementById('generateButton').addEventListener('click', generateButterfly);
+        });
+    </script>
+</head>
+<body>
+    <h1>Dong Ethnic Butterfly Pattern Generator</h1>
+    <button id="generateButton">Generate Butterfly</button>
+    <img id="butterflyImage" alt="Generated Butterfly" />
+</body>
+</html>
